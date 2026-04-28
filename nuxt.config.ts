@@ -1,6 +1,10 @@
 export default defineNuxtConfig({
   devtools: { enabled: true },
 
+  srcDir: 'app/',
+
+  serverDir: './server',
+
   modules: ['@nuxtjs/tailwindcss'],
 
   ssr: true,
@@ -13,6 +17,11 @@ export default defineNuxtConfig({
   runtimeConfig: {
     jwtSecret: process.env.JWT_SECRET,
     public: {},
+  },
+
+  devServer: {
+    host: '0.0.0.0',
+    port: 3000,
   },
 
   app: {
