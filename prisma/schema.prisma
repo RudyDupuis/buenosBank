@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int           @id @default(autoincrement())
+  email        String        @unique
+  name         String
+  password     String
+  role         Role          @default(USER)
+  /// Number of BuenosDollar owned (1 unit = 1 Kinder Bueno)
+  balance      Int           @default(0)
+  transactions Transaction[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+model Transaction {
+  id        Int             @id @default(autoincrement())
+  userId    Int
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// Amount in BuenosDollar (positive = credit, negative = debit)
+  amount    Int
+  type      TransactionType
+  createdAt DateTime        @default(now())
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum TransactionType {
+  /// User consumed a Bueno (-1)
+  CONSUME
+  /// Admin credited a user's account
+  CREDIT
+  /// Admin debited a user's account
+  DEBIT
+}
