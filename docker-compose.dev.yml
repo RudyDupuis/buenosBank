@@ -1,0 +1,23 @@
+services:
+  nuxt:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: builder
+    command: sh -c "npx prisma migrate deploy && npm run dev"
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env.docker
+    environment:
+      NODE_ENV: development
+    volumes:
+      - ./app:/app/app
+      - ./server:/app/server
+      - ./prisma:/app/prisma
+      - ./nuxt.config.ts:/app/nuxt.config.ts
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - internal
